@@ -1,0 +1,167 @@
+<ion-content [fullscreen]="true">
+  <div class="ride-progress-container">
+    <!-- Map Container -->
+    <div class="map-container">
+      <div class="map-placeholder">
+        <!-- Simulated route line -->
+        <svg class="route-line" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <path 
+            d="M50 80 Q100 120 150 160 T250 240 Q280 280 270 320"
+            stroke="#FFC700" 
+            stroke-width="4" 
+            fill="none" 
+            stroke-linecap="round"
+            [style.stroke-dasharray]="routeProgress + '%, 100%'"
+            class="animated-route"
+          />
+        </svg>
+        
+        <!-- Current location marker -->
+        <div class="current-location-marker" [style.transform]="'translate(' + currentPosition.x + 'px, ' + currentPosition.y + 'px)'">
+          <div class="location-pulse"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 17H7A5 5 0 0 1 7 7h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3Z"/>
+            <path d="M14 7h2a5 5 0 1 1 0 10h-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z"/>
+          </svg>
+        </div>
+
+        <!-- Destination marker -->
+        <div class="destination-marker">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+
+        <!-- Speed and navigation overlay -->
+        <div class="speed-overlay">
+          <div class="speed-indicator">
+            <div class="speed-value">{{ currentSpeed }}</div>
+            <div class="speed-unit">km/h</div>
+          </div>
+        </div>
+
+        <!-- Map controls -->
+        <div class="map-controls">
+          <button class="map-control-button" (click)="zoomIn()" aria-label="Zoom avant">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <button class="map-control-button" (click)="zoomOut()" aria-label="Zoom arrière">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ride Info Panel -->
+    <div class="ride-info-panel">
+      <!-- Progress indicator -->
+      <div class="progress-section">
+        <div class="progress-header">
+          <div class="progress-info">
+            <h2 class="destination-name">{{ getDestinationName() }}</h2>
+            <div class="progress-stats">
+              <span class="stat-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+                {{ remainingTime }} min
+              </span>
+              <span class="stat-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+                {{ remainingDistance }} km
+              </span>
+            </div>
+          </div>
+          <div class="progress-percentage">{{ Math.round(routeProgress) }}%</div>
+        </div>
+        
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="routeProgress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Driver info -->
+      <div class="driver-info-compact">
+        <div class="driver-avatar-small">
+          <img [src]="activeRideData.driver.photo" [alt]="activeRideData.driver.name" class="driver-photo-small">
+        </div>
+        <div class="driver-details">
+          <div class="driver-name-small">{{ activeRideData.driver.name }}</div>
+          <div class="vehicle-plate">{{ activeRideData.driver.vehicle.plate }}</div>
+        </div>
+        <div class="driver-actions-compact">
+          <button class="action-button-small call" (click)="callDriver()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </button>
+          <button class="action-button-small message" (click)="messageDriver()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live updates -->
+      <div class="live-updates" *ngIf="liveUpdates.length > 0">
+        <h4 class="updates-title">Mises à jour</h4>
+        <div class="updates-list">
+          <div 
+            class="update-item" 
+            *ngFor="let update of liveUpdates.slice(0, 3)" 
+            [@slideInLeft]
+          >
+            <div class="update-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="update-content">
+              <div class="update-text">{{ update.message }}</div>
+              <div class="update-time">{{ update.timestamp | date:'HH:mm' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trip summary -->
+      <div class="trip-summary-compact">
+        <div class="summary-row">
+          <span class="summary-label">Type</span>
+          <span class="summary-value">{{ getRideTypeLabel() }}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Prix estimé</span>
+          <span class="summary-value">{{ activeRideData.bookingData.estimatedPrice }}€</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Durée</span>
+          <span class="summary-value">{{ formatDuration(elapsedTime) }}</span>
+        </div>
+      </div>
+
+      <!-- Emergency button -->
+      <div class="emergency-section">
+        <button class="emergency-button" (click)="emergencyCall()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Urgence
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>

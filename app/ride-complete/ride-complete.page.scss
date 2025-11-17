@@ -1,0 +1,572 @@
+/* Global styles */
+:host {
+  overflow: auto;
+}
+
+ion-content {
+  --overflow: auto;
+  --background: white;
+}
+
+.ion-padding {
+  --background: white;
+  position: relative;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Container */
+.ride-complete-container {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  padding: 8px 0;
+}
+
+/* Success Header */
+.success-header {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.2));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+.success-icon svg {
+  color: #22c55e;
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.success-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 8px;
+}
+
+.success-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+}
+
+/* Section titles */
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 16px;
+}
+
+/* Trip Summary */
+.trip-summary-section {
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.trip-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.route-summary {
+  margin-bottom: 20px;
+}
+
+.route-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.route-item:last-child {
+  margin-bottom: 0;
+}
+
+.route-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.route-icon.pickup {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.route-icon.pickup svg {
+  color: #22c55e;
+}
+
+.route-icon.destination {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.route-icon.destination svg {
+  color: #dc2626;
+}
+
+.route-details {
+  flex: 1;
+}
+
+.route-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.route-address {
+  font-size: 14px;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.route-time {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+.route-separator {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.separator-line {
+  width: 2px;
+  height: 20px;
+  background: #e5e7eb;
+  border-radius: 1px;
+}
+
+/* Trip Stats */
+.trip-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 199, 0, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon svg {
+  color: #FFC700;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+/* Driver Summary */
+.driver-summary-section {
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.driver-summary-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.driver-avatar {
+  flex-shrink: 0;
+}
+
+.driver-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFC700;
+}
+
+.driver-info {
+  flex: 1;
+}
+
+.driver-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 4px;
+}
+
+.driver-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.driver-rating svg {
+  color: #FFC700;
+}
+
+.driver-rating span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+}
+
+.vehicle-info {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+.rate-driver-button {
+  background: #FFC700;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rate-driver-button:hover {
+  background: #e6b800;
+  transform: translateY(-1px);
+}
+
+/* Payment Summary */
+.payment-summary-section {
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.payment-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.payment-breakdown {
+  margin-bottom: 16px;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.payment-row.total {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.payment-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+}
+
+.payment-value {
+  font-size: 14px;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+.payment-label.discount,
+.payment-value.discount {
+  color: #22c55e;
+}
+
+.payment-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 8px 0;
+}
+
+.payment-row.total .payment-label,
+.payment-row.total .payment-value {
+  font-weight: 600;
+  color: #030303;
+}
+
+.payment-method {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.payment-method-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+}
+
+.payment-method-info svg {
+  color: #6b7280;
+}
+
+.payment-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+}
+
+.payment-status.success {
+  color: #22c55e;
+}
+
+.payment-status.success svg {
+  color: #22c55e;
+}
+
+/* Action Section */
+.action-section {
+  display: flex;
+  gap: 12px;
+}
+
+.action-button {
+  flex: 1;
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-button.primary {
+  background: #FFC700;
+  color: #000;
+  border: 1px solid #FFC700;
+  box-shadow: 0 4px 12px rgba(255, 199, 0, 0.3);
+}
+
+.action-button.primary:hover {
+  background: #e6b800;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 199, 0, 0.4);
+}
+
+.action-button.secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.action-button.secondary:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* Feedback Section */
+.feedback-section {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.feedback-button {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.feedback-button:hover {
+  color: #374151;
+}
+
+/* Responsive design */
+@media (max-width: 374px) {
+  .ride-complete-container {
+    padding: 4px 0;
+    gap: 20px;
+  }
+  
+  .success-header {
+    padding: 24px 0;
+  }
+  
+  .success-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .success-title {
+    font-size: 24px;
+  }
+  
+  .trip-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .stat-item {
+    flex-direction: row;
+    text-align: left;
+  }
+  
+  .driver-summary-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .action-section {
+    flex-direction: column;
+  }
+  
+  .action-button {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .ion-padding {
+    padding: 30px;
+  }
+  
+  .ride-complete-container {
+    max-width: 500px;
+    gap: 30px;
+  }
+  
+  .success-header {
+    padding: 40px 0;
+  }
+  
+  .success-icon {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .success-title {
+    font-size: 32px;
+  }
+  
+  .action-button {
+    height: 56px;
+    font-size: 18px;
+  }
+}

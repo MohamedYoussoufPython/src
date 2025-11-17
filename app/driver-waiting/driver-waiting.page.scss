@@ -1,0 +1,638 @@
+/* Global styles */
+:host {
+  overflow: auto;
+}
+
+ion-content {
+  --overflow: auto;
+  --background: white;
+}
+
+/* Container */
+.driver-waiting-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 8px 0;
+}
+
+.back-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  color: #dc2626;
+  margin-right: 16px;
+}
+
+.back-button:hover {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+}
+
+/* Status Section */
+.status-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 20px 0;
+}
+
+.status-animation {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+}
+
+.pulse-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #FFC700;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.pulse-circle::before,
+.pulse-circle::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  border: 2px solid rgba(255, 199, 0, 0.6);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.pulse-circle::before {
+  animation-delay: 0.5s;
+}
+
+.pulse-circle::after {
+  animation-delay: 1s;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: #FFC700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(255, 199, 0, 0.3);
+}
+
+.search-icon svg {
+  color: #000;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.status-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 8px;
+}
+
+.status-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+/* Timer Section */
+.timer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-display {
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFC700;
+  font-family: "Inter", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Driver Section */
+.driver-section {
+  margin-bottom: 32px;
+}
+
+.driver-card {
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.driver-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.driver-avatar {
+  position: relative;
+  margin-right: 16px;
+}
+
+.driver-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #FFC700;
+}
+
+.driver-rating {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: #22c55e;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 2px solid white;
+}
+
+.driver-rating svg {
+  width: 10px;
+  height: 10px;
+}
+
+.driver-info {
+  flex: 1;
+}
+
+.driver-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 4px;
+}
+
+.driver-vehicle {
+  font-size: 14px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 2px;
+}
+
+.driver-plate {
+  font-size: 12px;
+  color: #9ca3af;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  margin: 0;
+}
+
+.arrival-info {
+  text-align: center;
+}
+
+.arrival-time {
+  font-size: 24px;
+  font-weight: 700;
+  color: #22c55e;
+  font-family: "Inter", sans-serif;
+}
+
+.arrival-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+/* Driver Actions */
+.driver-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.action-button {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.action-button.call {
+  background: #22c55e;
+  color: white;
+}
+
+.action-button.call:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+}
+
+.action-button.message {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.action-button.message:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+/* Trip Details Section */
+.trip-details-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 16px;
+}
+
+.trip-card {
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.route-info {
+  margin-bottom: 20px;
+}
+
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.location-item:last-child {
+  margin-bottom: 0;
+}
+
+.location-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.location-item.pickup .location-icon {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.location-item.pickup .location-icon svg {
+  color: #22c55e;
+}
+
+.location-item.destination .location-icon {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.location-item.destination .location-icon svg {
+  color: #dc2626;
+}
+
+.location-details {
+  flex: 1;
+}
+
+.location-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.location-address {
+  font-size: 14px;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.route-separator {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.separator-line {
+  width: 2px;
+  height: 20px;
+  background: #e5e7eb;
+  border-radius: 1px;
+}
+
+/* Trip Summary */
+.trip-summary {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.summary-item.total {
+  border-top: 1px solid #e5e7eb;
+  margin-top: 8px;
+  padding-top: 12px;
+  font-weight: 600;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-family: "Inter", sans-serif;
+}
+
+.summary-value {
+  font-size: 14px;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+}
+
+.summary-item.total .summary-label,
+.summary-item.total .summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #030303;
+}
+
+/* Cancel Section */
+.cancel-section {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.cancel-button {
+  width: 100%;
+  height: 50px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #dc2626;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+.cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Tips Section */
+.tips-section {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.tips-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #030303;
+  font-family: "Inter", sans-serif;
+  margin: 0 0 12px;
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #16a34a;
+  font-family: "Inter", sans-serif;
+}
+
+.tip-item:last-child {
+  margin-bottom: 0;
+}
+
+.tip-item svg {
+  flex-shrink: 0;
+  color: #22c55e;
+}
+
+/* Slide in animation */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 374px) {
+  .driver-waiting-container {
+    padding: 12px;
+  }
+  
+  .status-animation {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .search-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .search-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .status-title {
+    font-size: 20px;
+  }
+  
+  .timer-display {
+    font-size: 28px;
+  }
+  
+  .driver-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .driver-avatar {
+    margin: 0;
+  }
+  
+  .arrival-info {
+    margin-top: 8px;
+  }
+  
+  .driver-actions {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 768px) {
+  .driver-waiting-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+  }
+  
+  .status-animation {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .search-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .search-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .status-title {
+    font-size: 28px;
+  }
+  
+  .timer-display {
+    font-size: 36px;
+  }
+  
+  .driver-card {
+    padding: 24px;
+  }
+  
+  .cancel-button {
+    height: 56px;
+    font-size: 18px;
+  }
+}

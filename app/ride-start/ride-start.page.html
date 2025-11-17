@@ -1,0 +1,227 @@
+<ion-content [fullscreen]="true">
+  <div class="ride-start-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <h1 class="header-title">Course confirmée</h1>
+        <p class="header-subtitle">Votre chauffeur est arrivé</p>
+      </div>
+      <div class="ride-status">
+        <div class="status-indicator ready"></div>
+        <span class="status-text">Prêt</span>
+      </div>
+    </div>
+
+    <!-- Driver Card -->
+    <div class="driver-card">
+      <div class="driver-header">
+        <div class="driver-avatar">
+          <img [src]="rideData.driver.photo" [alt]="rideData.driver.name" class="driver-photo">
+          <div class="driver-status online"></div>
+        </div>
+        
+        <div class="driver-info">
+          <h2 class="driver-name">{{ rideData.driver.name }}</h2>
+          <div class="driver-rating">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+            </svg>
+            <span>{{ rideData.driver.rating }}</span>
+            <span class="rating-count">({{ getRandomRatingCount() }} avis)</span>
+          </div>
+          <div class="vehicle-info">
+            {{ rideData.driver.vehicle.brand }} {{ rideData.driver.vehicle.model }} • {{ rideData.driver.vehicle.plate }}
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <button class="contact-button call" (click)="callDriver()" aria-label="Appeler le chauffeur">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </button>
+          
+          <button class="contact-button message" (click)="messageDriver()" aria-label="Envoyer un message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip Details -->
+    <div class="trip-details-section">
+      <h3 class="section-title">Détails du trajet</h3>
+      
+      <div class="route-card">
+        <div class="route-timeline">
+          <div class="timeline-item pickup">
+            <div class="timeline-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div class="timeline-content">
+              <div class="location-label">Point de départ</div>
+              <div class="location-address">{{ rideData.bookingData.pickup.address }}</div>
+              <div class="location-time">{{ startTime | date:'HH:mm' }}</div>
+            </div>
+          </div>
+
+          <div class="timeline-connector"></div>
+
+          <div class="timeline-item destination">
+            <div class="timeline-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="timeline-content">
+              <div class="location-label">Destination</div>
+              <div class="location-address">{{ rideData.bookingData.destination.address }}</div>
+              <div class="location-time">{{ estimatedArrival | date:'HH:mm' }} (estimé)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip Summary -->
+    <div class="trip-summary-section">
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 17H7A5 5 0 0 1 7 7h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3Z"/>
+              <path d="M14 7h2a5 5 0 1 1 0 10h-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z"/>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <div class="summary-value">{{ getRideTypeLabel() }}</div>
+            <div class="summary-label">Type de course</div>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <div class="summary-value">{{ rideData.bookingData.distance || '5.2' }} km</div>
+            <div class="summary-label">Distance</div>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <div class="summary-value">{{ rideData.bookingData.estimatedTime }} min</div>
+            <div class="summary-label">Durée estimée</div>
+          </div>
+        </div>
+
+        <div class="summary-item">
+          <div class="summary-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <div class="summary-value">{{ rideData.bookingData.estimatedPrice }}€</div>
+            <div class="summary-label">Prix estimé</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety Instructions -->
+    <div class="safety-section">
+      <h3 class="section-title">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        Consignes de sécurité
+      </h3>
+      
+      <div class="safety-list">
+        <div class="safety-item">
+          <div class="safety-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <span>Vérifiez l'identité du chauffeur et la plaque du véhicule</span>
+        </div>
+        
+        <div class="safety-item">
+          <div class="safety-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <span>Portez votre casque de protection fourni par le chauffeur</span>
+        </div>
+        
+        <div class="safety-item">
+          <div class="safety-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <span>Tenez-vous bien aux poignées pendant le trajet</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-section">
+      <button 
+        class="action-button emergency" 
+        (click)="emergencyCall()"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Urgence
+      </button>
+
+      <button 
+        class="action-button start-ride" 
+        (click)="startRide()"
+        [disabled]="!canStartRide || starting"
+      >
+        <svg *ngIf="!starting" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5,3 19,12 5,21"/>
+        </svg>
+        <svg *ngIf="starting" class="loading-spinner" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 11-6.219-8.56"/>
+        </svg>
+        {{ starting ? 'Démarrage...' : 'Démarrer la course' }}
+      </button>
+    </div>
+
+    <!-- Cancel Option -->
+    <div class="cancel-section">
+      <button 
+        class="cancel-link" 
+        (click)="showCancelDialog()"
+      >
+        Annuler la course
+      </button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,226 @@
+<ion-content class="ion-padding">
+  <div class="profile-container">
+    <!-- Header -->
+    <div class="header">
+      <button 
+        class="back-button" 
+        (click)="goBack()"
+        type="button"
+        aria-label="Retour"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <h1 class="header-title">Profil</h1>
+      <button 
+        class="edit-button" 
+        (click)="toggleEditMode()"
+        type="button"
+        [attr.aria-label]="editMode ? 'Annuler les modifications' : 'Modifier le profil'"
+      >
+        <svg *ngIf="!editMode" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        <svg *ngIf="editMode" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m18 6-12 12"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Profile Picture Section -->
+    <div class="profile-picture-section">
+      <div class="profile-picture-container">
+        <div class="profile-picture">
+          <img *ngIf="userProfile.profileImage" [src]="userProfile.profileImage" alt="Photo de profil" class="profile-image">
+          <div *ngIf="!userProfile.profileImage" class="profile-placeholder">
+            <img src="/assets/person-circle.svg" alt="Photo de profil" class="profile-icon">
+          </div>
+        </div>
+        <button 
+          *ngIf="editMode"
+          class="change-photo-button"
+          (click)="changeProfilePicture()"
+          type="button"
+          aria-label="Changer la photo de profil"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </button>
+      </div>
+      <h2 class="user-name">{{ userProfile.fullName || 'Utilisateur' }}</h2>
+      <p class="user-email">{{ userProfile.email || 'email@exemple.com' }}</p>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="profile-info-section">
+      <form [formGroup]="profileForm" *ngIf="editMode; else viewMode">
+        <!-- Edit Mode -->
+        <div class="form-group">
+          <label for="fullName" class="form-label">Nom complet</label>
+          <input 
+            id="fullName"
+            class="form-input" 
+            type="text" 
+            formControlName="fullName"
+            placeholder="Votre nom complet"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label">Téléphone</label>
+          <input 
+            id="phone"
+            class="form-input" 
+            type="tel" 
+            formControlName="phone"
+            placeholder="Votre numéro de téléphone"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input 
+            id="email"
+            class="form-input" 
+            type="email" 
+            formControlName="email"
+            placeholder="Votre adresse email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="address" class="form-label">Adresse</label>
+          <input 
+            id="address"
+            class="form-input" 
+            type="text" 
+            formControlName="address"
+            placeholder="Votre adresse"
+          >
+        </div>
+
+        <div class="action-buttons">
+          <button 
+            class="save-button" 
+            (click)="saveProfile()"
+            type="button"
+            [disabled]="profileForm.invalid || saving"
+          >
+            <svg *ngIf="!saving" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            <svg *ngIf="saving" class="loading-spinner" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 11-6.219-8.56"/>
+            </svg>
+            {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+          </button>
+          <button 
+            class="cancel-button" 
+            (click)="cancelEdit()"
+            type="button"
+          >
+            Annuler
+          </button>
+        </div>
+      </form>
+
+      <!-- View Mode -->
+      <ng-template #viewMode>
+        <div class="info-card">
+          <h3 class="card-title">Informations personnelles</h3>
+          <div class="info-item">
+            <span class="info-label">Nom complet</span>
+            <span class="info-value">{{ userProfile.fullName || 'Non renseigné' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Téléphone</span>
+            <span class="info-value">{{ userProfile.phone || 'Non renseigné' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ userProfile.email || 'Non renseigné' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Adresse</span>
+            <span class="info-value">{{ userProfile.address || 'Non renseignée' }}</span>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="stats-section">
+      <h3 class="section-title">Statistiques</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12V7a1 1 0 0 1 1-1h4l2-3h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z"/>
+              <path d="M5 12h14l-7-7 7 7"/>
+            </svg>
+          </div>
+          <div class="stat-number">{{ userStats.totalRides || 0 }}</div>
+          <div class="stat-label">Courses totales</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+            </svg>
+          </div>
+          <div class="stat-number">{{ userStats.averageRating || '0.0' }}</div>
+          <div class="stat-label">Note moyenne</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="stat-number">{{ userStats.totalTime || '0h' }}</div>
+          <div class="stat-label">Temps de trajet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-section">
+      <button class="action-button primary" (click)="viewRideHistory()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3v18h18"/>
+          <path d="M7 16V9l3-3 2 2 4-4"/>
+        </svg>
+        Historique des courses
+      </button>
+
+      <button class="action-button secondary" (click)="openSettings()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="m12 1 4 4-4 4-4-4 4-4"/>
+          <path d="m12 23-4-4 4-4 4 4-4 4"/>
+          <path d="m20 12-4-4 4-4 4 4-4 4"/>
+          <path d="m4 12 4 4-4 4-4-4 4-4"/>
+        </svg>
+        Paramètres
+      </button>
+
+      <button class="action-button danger" (click)="logout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16,17 21,12 16,7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Se déconnecter
+      </button>
+    </div>
+  </div>
+</ion-content>

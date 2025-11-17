@@ -1,0 +1,215 @@
+<ion-content class="ion-padding">
+  <div class="payment-container">
+    <!-- Header -->
+    <div class="header">
+      <button 
+        class="back-button" 
+        (click)="goBack()"
+        type="button"
+        aria-label="Retour"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m15 18-6-6 6-6"/>
+        </svg>
+      </button>
+      <h1 class="header-title">Paiement</h1>
+    </div>
+
+    <!-- Payment Amount -->
+    <div class="amount-section">
+      <div class="amount-display">
+        <div class="amount-value">{{ totalAmount }}€</div>
+        <div class="amount-label">Montant à payer</div>
+      </div>
+      <button class="amount-details-toggle" (click)="toggleDetails()">
+        <span>{{ showDetails ? 'Masquer' : 'Voir' }} les détails</span>
+        <svg [class.rotated]="showDetails" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Payment Breakdown -->
+    <div class="payment-breakdown" *ngIf="showDetails" [@slideInOut]>
+      <div class="breakdown-card">
+        <h3 class="breakdown-title">Détail des coûts</h3>
+        
+        <div class="breakdown-item">
+          <span class="breakdown-label">Course {{ getRideTypeLabel() }}</span>
+          <span class="breakdown-value">{{ basePrice }}€</span>
+        </div>
+        
+        <div class="breakdown-item" *ngIf="surcharges > 0">
+          <span class="breakdown-label">Frais supplémentaires</span>
+          <span class="breakdown-value">{{ surcharges }}€</span>
+        </div>
+        
+        <div class="breakdown-item" *ngIf="taxes > 0">
+          <span class="breakdown-label">TVA (20%)</span>
+          <span class="breakdown-value">{{ taxes }}€</span>
+        </div>
+        
+        <div class="breakdown-item discount" *ngIf="discount > 0">
+          <span class="breakdown-label">Réduction</span>
+          <span class="breakdown-value">-{{ discount }}€</span>
+        </div>
+        
+        <div class="breakdown-divider"></div>
+        
+        <div class="breakdown-item total">
+          <span class="breakdown-label">Total</span>
+          <span class="breakdown-value">{{ totalAmount }}€</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Methods -->
+    <div class="payment-methods-section">
+      <h2 class="section-title">Méthodes de paiement</h2>
+      
+      <div class="payment-methods-list">
+        <!-- Credit Cards -->
+        <div 
+          class="payment-method-item" 
+          [class.selected]="selectedMethod === 'card_1'"
+          (click)="selectPaymentMethod('card_1')"
+        >
+          <div class="payment-method-info">
+            <div class="payment-method-icon card">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div class="payment-method-details">
+              <div class="payment-method-name">Carte Visa</div>
+              <div class="payment-method-description">•••• •••• •••• 1234</div>
+            </div>
+          </div>
+          <div class="payment-method-status">
+            <div class="status-indicator default"></div>
+          </div>
+        </div>
+
+        <div 
+          class="payment-method-item" 
+          [class.selected]="selectedMethod === 'card_2'"
+          (click)="selectPaymentMethod('card_2')"
+        >
+          <div class="payment-method-info">
+            <div class="payment-method-icon card">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+            </div>
+            <div class="payment-method-details">
+              <div class="payment-method-name">Carte Mastercard</div>
+              <div class="payment-method-description">•••• •••• •••• 5678</div>
+            </div>
+          </div>
+          <div class="payment-method-status">
+            <div class="status-indicator"></div>
+          </div>
+        </div>
+
+        <!-- PayPal -->
+        <div 
+          class="payment-method-item" 
+          [class.selected]="selectedMethod === 'paypal'"
+          (click)="selectPaymentMethod('paypal')"
+        >
+          <div class="payment-method-info">
+            <div class="payment-method-icon paypal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div class="payment-method-details">
+              <div class="payment-method-name">PayPal</div>
+              <div class="payment-method-description">user@example.com</div>
+            </div>
+          </div>
+          <div class="payment-method-status">
+            <div class="status-indicator"></div>
+          </div>
+        </div>
+
+        <!-- Apple Pay -->
+        <div 
+          class="payment-method-item" 
+          [class.selected]="selectedMethod === 'apple_pay'"
+          (click)="selectPaymentMethod('apple_pay')"
+        >
+          <div class="payment-method-info">
+            <div class="payment-method-icon apple-pay">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a3 3 0 0 0-3 3c0 1 .5 1.5 1.5 1.5S12 6 12 5c0-.5-.5-1-1-1z"/>
+                <path d="M12 22c3 0 6-2.5 6-6v-3H6v3c0 3.5 3 6 6 6z"/>
+              </svg>
+            </div>
+            <div class="payment-method-details">
+              <div class="payment-method-name">Apple Pay</div>
+              <div class="payment-method-description">Touch ID ou Face ID</div>
+            </div>
+          </div>
+          <div class="payment-method-status">
+            <div class="status-indicator"></div>
+          </div>
+        </div>
+
+        <!-- Add New Card -->
+        <div class="payment-method-item add-new" (click)="addNewPaymentMethod()">
+          <div class="payment-method-info">
+            <div class="payment-method-icon add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </div>
+            <div class="payment-method-details">
+              <div class="payment-method-name">Ajouter une carte</div>
+              <div class="payment-method-description">Nouvelle méthode de paiement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Note -->
+    <div class="security-note">
+      <div class="security-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <span>Vos informations de paiement sont sécurisées et cryptées</span>
+    </div>
+
+    <!-- Payment Button -->
+    <div class="payment-action">
+      <button 
+        class="pay-button" 
+        [disabled]="!selectedMethod || processing"
+        (click)="processPayment()"
+      >
+        <svg *ngIf="!processing" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12l2 2 4-4"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <svg *ngIf="processing" class="loading-spinner" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 11-6.219-8.56"/>
+        </svg>
+        {{ processing ? 'Traitement...' : 'Payer ' + totalAmount + '€' }}
+      </button>
+      
+      <p class="payment-terms">
+        En continuant, vous acceptez nos 
+        <a href="#" (click)="showTerms($event)">conditions d'utilisation</a> 
+        et notre 
+        <a href="#" (click)="showPrivacy($event)">politique de confidentialité</a>.
+      </p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,119 @@
+<ion-content [fullscreen]="true" class="ride-booking-content">
+  <div class="ride-booking-container">
+    <!-- User profile button in top left -->
+    <button 
+      class="profile-button" 
+      (click)="openProfile()"
+      type="button"
+      aria-label="Profil"
+    >
+      <div class="profile-avatar">
+        <!-- Updated to use SVG icon for better quality -->
+        <svg class="profile-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </div>
+    </button>
+
+    <!-- Full Screen Map Container -->
+    <div class="map-container" #map>
+      <!-- The map will be initialized here -->
+      <!-- Map loading indicator -->
+      <div class="map-loading" *ngIf="!map">
+        <div class="map-loading-spinner"></div>
+        <span>Loading map...</span>
+      </div>
+    </div>
+
+    <!-- Removed the fixed CSS marker since we're using an actual map marker -->
+    <!--
+    <div class="current-location-marker" aria-hidden="true">
+      <div class="current-location-marker-inner"></div>
+    </div>
+    -->
+
+    <!-- Location Inputs -->
+    <div class="location-inputs-floating">
+      <div class="input-container pickup-container">
+        <input 
+          class="location-input"
+          type="text"
+          placeholder="Enter pickup location"
+          [(ngModel)]="pickup.address"
+          (focus)="showLocationSuggestions('pickup')"
+          (input)="onLocationInput('pickup', $event)"
+          (keydown)="handleKeyDown($event, 'pickup')"
+          aria-label="Pickup location"
+          aria-required="true"
+        >
+        <div class="location-pin">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="black"/>
+          </svg>
+        </div>
+        <button *ngIf="pickup.address" class="clear-button" (click)="clearLocation('pickup')" aria-label="Clear pickup location">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="#666"/>
+          </svg>
+        </button>
+        <!-- Removed error message display -->
+      </div>
+
+      <div class="input-container destination-container">
+        <input 
+          class="location-input"
+          type="text"
+          placeholder="Enter drop location"
+          [(ngModel)]="destination.address"
+          (focus)="showLocationSuggestions('destination')"
+          (input)="onLocationInput('destination', $event)"
+          (keydown)="handleKeyDown($event, 'destination')"
+          aria-label="Destination location"
+          aria-required="true"
+        >
+        <div class="location-pin">
+          <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="black"/>
+          </svg>
+        </div>
+        <button *ngIf="destination.address" class="clear-button" (click)="clearLocation('destination')" aria-label="Clear destination location">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="#666"/>
+          </svg>
+        </button>
+        <!-- Removed error message display -->
+      </div>
+
+    </div>
+
+    <!-- Booking Button -->
+    <button class="book-ride-button" (click)="bookRide()" [disabled]="!canBookRide() || booking" aria-label="Book your ride">
+      <span *ngIf="!booking">Commande ton Inn</span>
+      <span *ngIf="booking" class="loading-spinner" aria-hidden="true"></span>
+      <span *ngIf="booking" class="sr-only">Booking in progress</span>
+    </button>
+
+    <!-- Map Controls - Removed duplicate zoom controls since Mapbox provides its own -->
+    <!--
+    <div class="map-controls">
+      <button class="map-control-button zoom-in" (click)="zoomIn()" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="map-control-button zoom-out" (click)="zoomOut()" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path d="M19 13H5v-2h14v2z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="map-control-button center-location" (click)="centerOnCurrentLocation()" aria-label="Center on current location">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+    -->
+
+  </div>
+</ion-content>

@@ -1,0 +1,436 @@
+/* Global styles */
+:host {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+ion-content.ride-booking-content {
+  --overflow: hidden;
+  --background: white;
+  height: 100vh;
+  width: 100vw;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font throughout */
+}
+
+/* Container */
+.ride-booking-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+/* Profile button */
+.profile-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: #FFC700; /* Bright yellow primary color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  color: #000;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.profile-avatar {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Updated to use SVG icon for better quality */
+.profile-icon {
+  width: 24px;
+  height: 24px;
+  stroke: #000000; /* Black color for the icon */
+  stroke-width: 2;
+}
+
+/* Map Container - Full Screen */
+.map-container {
+  flex: 1;
+  position: relative; /* This is important for absolute positioning of children */
+  width: 100%;
+  height: 100%;
+  background-color: #f0f0f0; /* Grayscale background as required */
+  
+  /* Additional properties to ensure proper sizing */
+  min-height: 200px;
+  min-width: 200px;
+  
+  /* Ensure proper positioning context for absolutely positioned children */
+  overflow: hidden;
+  
+  /* Ensure map container is positioned correctly */
+  z-index: 1;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background-color: #f0f0f0; /* Grayscale background as required */
+  
+  /* Additional properties to ensure proper sizing */
+  min-height: 200px;
+  min-width: 200px;
+}
+
+/* Custom Marker Styles for Mapbox */
+.custom-marker {
+  background-color: #FFC700; /* Primary yellow color */
+  border: 2px solid #fff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+.custom-marker-pickup {
+  background-color: #4CAF50; /* Green for pickup */
+}
+
+.custom-marker-destination {
+  background-color: #F44336; /* Red for destination */
+}
+
+.custom-marker-current {
+  background-color: #2196F3; /* Blue for current location */
+  width: 30px;
+  height: 30px;
+}
+
+.custom-marker-poi {
+  background-color: #FFC700; /* Primary yellow for POIs */
+}
+
+/* POI category specific styles - using required colors */
+.custom-marker-poi-cafe {
+  background-color: #FF5722; /* Red for cafes */
+}
+
+.custom-marker-poi-restaurant {
+  background-color: #FF5722; /* Red for restaurants */
+}
+
+.custom-marker-poi-park {
+  background-color: #4CAF50; /* Green for parks */
+}
+
+.custom-marker-poi-gallery {
+  background-color: #FF9800; /* Orange for galleries */
+}
+
+.custom-marker-poi-store {
+  background-color: #FF5722; /* Red for stores */
+}
+
+.custom-marker-poi-bus {
+  background-color: #2196F3; /* Blue for bus stops */
+}
+
+.marker-content {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+/* POI category specific icons */
+.marker-icon-cafe::before {
+  content: "☕";
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.marker-icon-restaurant::before {
+  content: "🍴";
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.marker-icon-park::before {
+  content: "📍";
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.marker-icon-gallery::before {
+  content: "A";
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.marker-icon-store::before {
+  content: "🛍️";
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.marker-icon-bus::before {
+  content: "🚌";
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.marker-popup {
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Current Location Marker - Black dot in the center */
+
+/* Location Inputs Floating - Reduced width and centered */
+.location-inputs-floating {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%; /* Reduced from 90% */
+  max-width: 350px; /* Reduced from 400px */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+.input-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+.pickup-container {
+  background: white;
+}
+
+.destination-container {
+  background: #FFC700; /* Yellow background as required for the currently active field */
+}
+
+.location-input {
+  width: 100%;
+  height: 50px;
+  border: none;
+  padding: 0 50px 0 16px; /* Space for the pin icon on the right */
+  font-size: 16px;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+  color: #000;
+  background: transparent;
+  outline: none;
+}
+
+.location-input::placeholder {
+  color: #333;
+  opacity: 0.8;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+.location-input:focus {
+  border: 2px solid #FFC700;
+  box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1);
+}
+
+.location-input:focus:valid {
+  border-color: #22c55e;
+}
+
+.location-pin {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-pin svg {
+  opacity: 0.8;
+}
+
+.clear-button {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+/* Accessibility helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+/* Book Ride Button */
+.book-ride-button {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%; /* Match the input fields width */
+  max-width: 350px; /* Match the input fields max-width */
+  height: 56px;
+  background: #FFC700; /* Bright yellow background as required */
+  border: none;
+  border-radius: 40px; /* Rounded corners as required */
+  color: #000;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Visual prominence as required */
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 100;
+}
+
+.book-ride-button:hover {
+  background: #FFD600; /* Slightly lighter yellow on hover */
+}
+
+.book-ride-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Map Loading Indicator */
+.map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Inter", sans-serif; /* Clean and modern sans-serif font */
+}
+
+.map-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #FFC700; /* Primary yellow color */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive design */
+@media (max-width: 374px) {
+  .location-inputs-floating {
+    width: 85%; /* Adjusted for smaller screens */
+  }
+  
+  .book-ride-button {
+    width: 85%; /* Match the input fields width on small screens */
+    height: 50px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .location-inputs-floating,
+  .book-ride-button {
+    max-width: 400px; /* Slightly larger on bigger screens */
+  }
+}

@@ -1,0 +1,731 @@
+/* Global styles to enable scrolling */
+:host {
+  overflow: auto;
+}
+
+ion-content {
+  --overflow: auto;
+}
+
+.ion-padding {
+  --background: white;
+  position: relative;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.title {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  color: #030303;
+  font-size: 28px;
+  font-family: "Inter";
+  font-weight: 600;
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 32px);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 8px 0;
+  overflow: visible;
+}
+
+.form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  color: #030303;
+  font-size: 14px;
+  font-family: "Inter";
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.input-field {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #000 !important;
+  font-size: 16px;
+  font-family: "Inter";
+  font-weight: 500;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: #FFC700;
+  box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1);
+  color: #000 !important;
+}
+
+.input-field.error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+  color: #000 !important;
+}
+
+.input-field.error:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+  color: #000 !important;
+}
+
+/* Valid state styling - Only when Angular validates as valid AND touched */
+.input-field.valid {
+  border-color: #22c55e;
+  background-color: #f0fdf4;
+}
+
+.input-field.valid:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+  color: #000 !important;
+}
+
+/* Error state enhancements */
+.input-field.error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+  color: #000 !important;
+}
+
+.input-field::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Password container with toggle button */
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.password-toggle:active {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.eye-icon {
+  width: 20px !important;
+  height: 20px !important;
+  fill: #000000 !important;
+  filter: brightness(0);
+  opacity: 0.7;
+}
+
+/* Error messages */
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  font-family: "Inter";
+  font-weight: 500;
+  margin-left: 4px;
+  margin-top: 4px;
+  line-height: 1.3;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Success message styling */
+.success-message {
+  color: #22c55e;
+  font-size: 12px;
+  font-family: "Inter";
+  font-weight: 500;
+  margin-left: 4px;
+  margin-top: 4px;
+  line-height: 1.3;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Checkbox styling */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: "Inter";
+  color: #374151;
+  user-select: none;
+}
+
+.checkbox-input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  background-color: white;
+  position: relative;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox-input:checked + .checkbox-custom {
+  background-color: #ffc700;
+  border-color: #ffc700;
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  content: '✓';
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.checkbox-input:focus + .checkbox-custom {
+  box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.2);
+}
+
+.login-button {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 0.8px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+  background-color: #ffc700;
+  color: #000000;
+  font-size: 16px;
+  font-family: "Inter";
+  font-weight: 500;
+  line-height: 1.2;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.login-button:hover:not(:disabled) {
+  background-color: #e6b800;
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 8px rgba(0,0,0,0.15);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #ffc700;
+}
+
+.loading-spinner {
+  margin-right: 8px;
+}
+
+.forgot-password {
+  color: #000000;
+  font-size: 14px;
+  font-family: "Inter";
+  line-height: 1.2;
+  opacity: 0.75;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  padding: 6px;
+}
+
+.forgot-password:hover {
+  opacity: 1;
+}
+
+.signup-section {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.signup {
+  color: #030303;
+  font-size: 12px;
+  font-family: "Inter";
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.signup:hover {
+  color: #000;
+}
+
+.signup-text {
+  color: #030303;
+  font-size: 14px;
+  font-family: "Inter";
+  line-height: 1.2;
+  margin: 0;
+  text-align: center;
+}
+
+.signup-button {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 0.8px solid #d1d5db;
+  border-radius: 12px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+  background-color: #f0f0f0;
+  color: #000000;
+  font-size: 14px;
+  font-family: "Inter";
+  font-weight: 500;
+  line-height: 1.2;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  /* Ensure reliable click events */
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.signup-button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 8px rgba(0,0,0,0.15);
+}
+
+.signup-button:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+/* Mobile-First Viewport Optimization */
+@media (max-height: 700px) {
+  .title {
+    margin-top: 4px;
+    margin-bottom: 8px;
+    font-size: 26px;
+  }
+  
+  .login-container {
+    gap: 8px;
+    padding: 4px 0;
+  }
+  
+  .form-section {
+    gap: 8px;
+    margin-top: 4px;
+  }
+  
+  .input-group {
+    gap: 4px;
+  }
+  
+  .signup-section {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+}
+
+@media (max-height: 600px) {
+  .ion-padding {
+    padding: 12px;
+  }
+  
+  .title {
+    margin-top: 2px;
+    margin-bottom: 6px;
+    font-size: 24px;
+  }
+  
+  .login-container {
+    gap: 6px;
+    padding: 2px 0;
+  }
+  
+  .form-section {
+    gap: 6px;
+    margin-top: 2px;
+  }
+  
+  .input-group {
+    gap: 3px;
+  }
+  
+  .signup-section {
+    margin-top: 8px;
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+}
+
+/* Responsive design - Optimized for iPhone 7 Plus (414px) as baseline */
+
+/* Large screens - Desktop and tablets */
+@media (min-width: 768px) {
+  .ion-padding {
+    padding: 30px;
+  }
+  
+  .login-container {
+    max-width: 450px;
+    gap: 25px;
+  }
+  
+  .title {
+    margin-top: 80px;
+    margin-bottom: 25px;
+    font-size: 32px;
+  }
+  
+  .form-section {
+    gap: 25px;
+  }
+  
+  .input-group {
+    gap: 10px;
+  }
+  
+  .input-label {
+    font-size: 15px;
+  }
+  
+  .input-field,
+  .login-button,
+  .signup-button {
+    height: 55px;
+    font-size: 17px;
+    padding: 0 18px;
+  }
+  
+  .password-toggle {
+    right: 10px;
+    padding: 10px;
+  }
+  
+  .eye-icon {
+    font-size: 22px;
+  }
+  
+  .signup-section {
+    margin-top: 80px;
+    margin-bottom: 50px;
+    gap: 18px;
+  }
+  
+  .forgot-password {
+    font-size: 15px;
+    padding: 12px;
+  }
+}
+
+/* Medium screens - Tablets and large phones */
+@media (max-width: 767px) and (min-width: 415px) {
+  .ion-padding {
+    padding: 18px;
+  }
+  
+  .login-container {
+    max-width: 100%;
+    gap: 18px;
+  }
+  
+  .title {
+    margin-top: 65px;
+    margin-bottom: 18px;
+    font-size: 26px;
+  }
+  
+  .form-section {
+    gap: 18px;
+  }
+  
+  .input-field,
+  .login-button,
+  .signup-button {
+    height: 48px;
+    font-size: 15px;
+  }
+  
+  .signup-section {
+    margin-top: 70px;
+    margin-bottom: 35px;
+  }
+}
+
+/* iPhone 7 Plus baseline - Keep original design perfect */
+@media (max-width: 414px) and (min-width: 375px) {
+  /* This maintains your original design exactly as intended */
+  /* No changes needed - this is your baseline */
+}
+
+/* Small phones - iPhone SE, small Android */
+@media (max-width: 374px) {
+  .ion-padding {
+    padding: 12px;
+  }
+  
+  .login-container {
+    gap: 14px;
+  }
+  
+  .title {
+    margin-top: 50px;
+    margin-bottom: 16px;
+    font-size: 24px;
+  }
+  
+  .form-section {
+    gap: 16px;
+  }
+  
+  .input-group {
+    gap: 6px;
+  }
+  
+  .input-label {
+    font-size: 13px;
+    margin-left: 2px;
+  }
+  
+  .input-field,
+  .login-button,
+  .signup-button {
+    height: 42px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  
+  .password-input {
+    padding-right: 45px;
+  }
+  
+  .password-toggle {
+    right: 6px;
+    padding: 6px;
+  }
+  
+  .eye-icon {
+    font-size: 18px;
+  }
+  
+  .signup-section {
+    margin-top: 60px;
+    margin-bottom: 30px;
+    gap: 12px;
+  }
+  
+  .forgot-password {
+    font-size: 12px;
+    padding: 8px;
+  }
+  
+  .checkbox-label {
+    font-size: 13px;
+  }
+  
+  .checkbox-custom {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  .ion-padding {
+    padding: 10px;
+  }
+  
+  .login-container {
+    gap: 12px;
+  }
+  
+  .title {
+    margin-top: 40px;
+    margin-bottom: 14px;
+    font-size: 22px;
+  }
+  
+  .form-section {
+    gap: 14px;
+  }
+  
+  .input-field,
+  .login-button,
+  .signup-button {
+    height: 40px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  
+  .password-input {
+    padding-right: 40px;
+  }
+  
+  .password-toggle {
+    right: 5px;
+    padding: 5px;
+  }
+  
+  .eye-icon {
+    font-size: 16px;
+  }
+  
+  .signup-section {
+    margin-top: 50px;
+    margin-bottom: 25px;
+  }
+  
+  .checkbox-label {
+    font-size: 12px;
+  }
+  
+  .checkbox-custom {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* iPhone 12/13/14 breakpoint */
+@media (max-width: 390px) and (min-width: 375px) {
+  .ion-padding {
+    padding: 14px;
+  }
+  
+  .title {
+    margin-top: 55px;
+    margin-bottom: 18px;
+    font-size: 25px;
+  }
+  
+  .form-section {
+    gap: 17px;
+  }
+  
+  .input-field,
+  .login-button,
+  .signup-button {
+    height: 45px;
+    font-size: 15px;
+  }
+}
+
+/* Landscape orientation optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ion-padding {
+    padding: 8px;
+  }
+  
+  .title {
+    margin-top: 15px;
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+  
+  .login-container {
+    gap: 12px;
+  }
+  
+  .form-section {
+    gap: 12px;
+  }
+  
+  .signup-section {
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .input-field,
+  .login-button,
+  .signup-button {
+    height: 38px;
+  }
+  
+  .checkbox-group {
+    margin: 8px 0;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .input-field,
+  .login-button,
+  .signup-button {
+    border-width: 1px;
+  }
+  
+  .checkbox-custom {
+    border-width: 1px;
+  }
+}

@@ -1,0 +1,1008 @@
+/* Global styles */
+:host {
+  overflow: auto;
+}
+
+ion-content {
+  --overflow: auto;
+  --background: #ffffff;
+}
+
+/* Header styles */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  background: #ffffff;
+  z-index: 10;
+}
+
+.back-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 8px;
+  z-index: 15;
+  position: relative;
+}
+
+.back-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+}
+
+
+
+.back-icon {
+  width: 22px !important;
+  height: 22px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 20;
+  display: block !important;
+  user-select: none;
+  pointer-events: none; /* Prevents the image from interfering with button clicks */
+  filter: brightness(0) !important; /* Makes the icon black */
+}
+
+/* Progress indicator */
+.progress-indicator {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  flex: 1;
+  justify-content: center;
+}
+
+.progress-bar {
+  width: 60px;
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.progress-bar.active {
+  background: #FFC700;
+}
+
+.progress-bar.completed {
+  background: #FFC700;
+}
+
+/* Skip button */
+.skip-button {
+  background: none;
+  border: none;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.skip-button:hover {
+  opacity: 0.7;
+}
+
+/* Main container */
+.main-container {
+  padding: 0 20px 40px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Step content */
+.step-content {
+  min-height: 400px;
+}
+
+/* Page title */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  margin: 40px 0 30px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Profile picture section */
+.profile-picture-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.profile-picture-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-picture-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 199, 0, 0.1), rgba(255, 199, 0, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px dashed rgba(255, 199, 0, 0.4);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.profile-picture-placeholder:hover {
+  border-color: #ffc700;
+  background: linear-gradient(135deg, rgba(255, 199, 0, 0.15), rgba(255, 199, 0, 0.25));
+  transform: scale(1.02);
+}
+
+.profile-picture-placeholder.has-image {
+  background: #ffffff;
+  border: 3px solid #ffc700;
+  border-style: solid;
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.person-icon {
+  width: 40px !important;
+  height: 40px !important;
+  margin-bottom: 8px;
+  filter: hue-rotate(45deg) saturate(2) !important;
+}
+
+.placeholder-text {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.add-photo-button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffc700;
+  border: 3px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.add-photo-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  background: #e6b800;
+}
+
+.camera-icon {
+  width: 18px !important;
+  height: 18px !important;
+  filter: brightness(0) !important;
+  font-weight: bold;
+}
+
+/* Form styles */
+.step-form {
+  margin-bottom: 40px;
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.input-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 8px;
+  font-family: "Inter", sans-serif;
+}
+
+.input-field {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 16px;
+  font-family: "Inter", sans-serif;
+  color: #000000;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  
+  // Normal focus state (yellow)
+  &:focus {
+    border-color: #FFC700;
+    box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1);
+  }
+  
+  // Valid state when focused (green) - only after validation passes
+  &:focus.ng-valid.ng-dirty {
+    border-color: #22c55e !important;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+  }
+  
+  // Valid state without focus (green border) - only when dirty and valid
+  &.ng-valid.ng-dirty:not(:focus) {
+    border-color: #22c55e;
+  }
+  
+  // Invalid state (red border) - only when dirty, touched AND user has stopped typing
+  &.ng-invalid.ng-dirty.ng-touched:not(:focus) {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+  
+  // Force default styling for pristine and untouched fields
+  &.ng-pristine {
+    border-color: #d1d5db !important;
+    background-color: #ffffff !important;
+  }
+  
+  &.ng-untouched {
+    border-color: #d1d5db !important;
+    background-color: #ffffff !important;
+  }
+  
+  // While typing (focus), keep yellow even if invalid
+  &:focus {
+    border-color: #FFC700 !important;
+    box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1) !important;
+    background-color: #ffffff !important;
+  }
+}
+
+// Common placeholder styling
+.input-field::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Select container */
+.select-container {
+  position: relative;
+}
+
+.select-field {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 16px;
+  font-family: "Inter", sans-serif;
+  color: #000000;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  appearance: none;
+  cursor: pointer;
+  
+  // Focus states following same pattern as input fields
+  &:focus {
+    border-color: #FFC700;
+    box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1);
+  }
+  
+  // Valid state when focused
+  &:focus.ng-valid.ng-dirty {
+    border-color: #22c55e !important;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+  }
+  
+  // Valid state without focus
+  &.ng-valid.ng-dirty:not(:focus) {
+    border-color: #22c55e;
+  }
+  
+  // Invalid state - only when dirty, touched AND not focused
+  &.ng-invalid.ng-dirty.ng-touched:not(:focus) {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+  
+  // Force default styling for pristine and untouched fields
+  &.ng-pristine {
+    border-color: #d1d5db !important;
+    background-color: #ffffff !important;
+  }
+  
+  &.ng-untouched {
+    border-color: #d1d5db !important;
+    background-color: #ffffff !important;
+  }
+  
+  // While focused, keep yellow
+  &:focus {
+    border-color: #FFC700 !important;
+    box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.1) !important;
+    background-color: #ffffff !important;
+  }
+}
+
+.select-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px !important;
+  height: 20px !important;
+  filter: brightness(0) !important;
+  pointer-events: none;
+}
+
+/* Password container with toggle button */
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.password-toggle:active {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.eye-icon {
+  width: 20px !important;
+  height: 20px !important;
+  fill: #000000 !important;
+  filter: brightness(0);
+  visibility: visible !important;
+  opacity: 0.7 !important;
+  z-index: 1;
+}
+
+
+/* Error messages */
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  margin-top: 6px;
+  margin-left: 4px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Password match indicator */
+.password-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.password-match.match {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.password-match.no-match {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.password-match i {
+  font-size: 14px;
+}
+
+.match-icon {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Review section for step 4 */
+.review-section {
+  margin-bottom: 30px;
+}
+
+.review-item {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.review-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 12px;
+  font-family: "Inter", sans-serif;
+}
+
+.review-item p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 8px;
+  font-family: "Inter", sans-serif;
+}
+
+.review-item p strong {
+  color: #000000;
+  font-weight: 600;
+}
+
+.review-photo {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.review-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffc700;
+}
+
+/* Terms section */
+.terms-section {
+  margin-bottom: 30px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  color: #374151;
+  line-height: 1.5;
+  user-select: none;
+}
+
+.checkbox-input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  background-color: white;
+  position: relative;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkbox-input:checked + .checkbox-custom {
+  background-color: #ffc700;
+  border-color: #ffc700;
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  content: '✓';
+  color: #000;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.checkbox-input:focus + .checkbox-custom {
+  box-shadow: 0 0 0 3px rgba(255, 199, 0, 0.2);
+}
+
+/* Navigation buttons */
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.prev-button {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.prev-button:hover:not(:disabled) {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.next-button {
+  background-color: #FFC700;
+  color: #000;
+  border: 1px solid #FFC700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.next-button:hover:not(:disabled) {
+  background-color: #e6b800;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.submit-button {
+  background-color: #FFC700;
+  color: #000;
+  border: 1px solid #FFC700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: #e6b800;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-button i {
+  font-size: 14px;
+}
+
+/* Login prompt section */
+.login-prompt {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.login-prompt p {
+  color: #000000;
+  font-size: 16px;
+  font-family: "Inter", sans-serif;
+  margin-bottom: 16px;
+}
+
+.login-button {
+  width: 100%;
+  height: 56px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.login-button:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design */
+@media (min-width: 768px) {
+  .header {
+    padding: 30px;
+  }
+  
+  .back-button {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .back-icon {
+    font-size: 28px;
+  }
+  
+  .progress-bar {
+    width: 70px;
+    height: 5px;
+  }
+  
+  .main-container {
+    padding: 0 40px 60px;
+    max-width: 500px;
+  }
+  
+  .page-title {
+    font-size: 32px;
+    margin: 50px 0 40px;
+  }
+  
+  .profile-picture-placeholder {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .landscape-icon {
+    font-size: 56px;
+  }
+  
+  .add-photo-button {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .add-icon {
+    font-size: 24px;
+  }
+  
+  .input-field,
+  .select-field {
+    height: 56px;
+    font-size: 17px;
+    padding: 0 18px;
+  }
+  
+  .next-button,
+  .login-button {
+    height: 60px;
+    font-size: 19px;
+  }
+  
+  .review-item {
+    padding: 24px;
+  }
+  
+  .review-item h3 {
+    font-size: 20px;
+  }
+  
+  .review-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 767px) and (min-width: 415px) {
+  .header {
+    padding: 18px;
+  }
+  
+  .back-button {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .back-icon {
+    font-size: 22px;
+  }
+  
+  .progress-bar {
+    width: 65px;
+    height: 4px;
+  }
+  
+  .main-container {
+    padding: 0 18px 35px;
+    max-width: 100%;
+  }
+  
+  .page-title {
+    font-size: 26px;
+    margin: 35px 0 25px;
+  }
+  
+  .profile-picture-placeholder {
+    width: 110px;
+    height: 110px;
+  }
+  
+  .landscape-icon {
+    font-size: 44px;
+  }
+  
+  .add-photo-button {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .add-icon {
+    font-size: 18px;
+  }
+  
+  .input-field,
+  .select-field {
+    height: 48px;
+    font-size: 15px;
+  }
+  
+  .next-button,
+  .login-button {
+    height: 52px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 374px) {
+  .header {
+    padding: 12px;
+  }
+  
+  .back-button {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .back-icon {
+    font-size: 20px;
+  }
+  
+  .progress-bar {
+    width: 55px;
+    height: 3px;
+  }
+  
+  .main-container {
+    padding: 0 12px 30px;
+  }
+  
+  .page-title {
+    font-size: 24px;
+    margin: 30px 0 20px;
+  }
+  
+  .profile-picture-placeholder {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .landscape-icon {
+    font-size: 40px;
+  }
+  
+  .add-photo-button {
+    width: 34px;
+    height: 34px;
+  }
+  
+  .add-icon {
+    font-size: 16px;
+  }
+  
+  .input-field,
+  .select-field {
+    height: 44px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  
+  .next-button,
+  .login-button {
+    height: 48px;
+    font-size: 16px;
+  }
+  
+  .review-item {
+    padding: 16px;
+  }
+  
+  .review-item h3 {
+    font-size: 16px;
+  }
+  
+  .review-image {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 320px) {
+  .header {
+    padding: 10px;
+  }
+  
+  .back-button {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .back-icon {
+    font-size: 18px;
+  }
+  
+  .progress-bar {
+    width: 50px;
+    height: 3px;
+  }
+  
+  .main-container {
+    padding: 0 10px 25px;
+  }
+  
+  .page-title {
+    font-size: 22px;
+    margin: 25px 0 18px;
+  }
+  
+  .profile-picture-placeholder {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .landscape-icon {
+    font-size: 36px;
+  }
+  
+  .add-photo-button {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .add-icon {
+    font-size: 15px;
+  }
+  
+  .input-field,
+  .select-field {
+    height: 42px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  
+  .next-button,
+  .login-button {
+    height: 46px;
+    font-size: 15px;
+  }
+}
+
+/* Landscape orientation optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding: 8px 20px;
+  }
+  
+  .page-title {
+    margin: 20px 0 15px;
+    font-size: 24px;
+  }
+  
+  .profile-picture-section {
+    margin-bottom: 25px;
+  }
+  
+  .profile-picture-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .landscape-icon {
+    font-size: 32px;
+  }
+  
+  .add-photo-button {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .add-icon {
+    font-size: 14px;
+  }
+  
+  .input-group {
+    margin-bottom: 18px;
+  }
+  
+  .input-field,
+  .select-field {
+    height: 40px;
+  }
+  
+  .action-buttons {
+    gap: 18px;
+  }
+  
+  .next-button,
+  .login-button {
+    height: 48px;
+  }
+  
+  .review-item {
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+}

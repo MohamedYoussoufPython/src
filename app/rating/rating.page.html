@@ -1,0 +1,287 @@
+<ion-content class="ion-padding">
+  <div class="rating-container">
+    <!-- Header with success animation -->
+    <div class="success-header">
+      <div class="success-icon-container">
+        <svg class="success-icon" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12l2 2 4-4"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+      </div>
+      <h1 class="success-title">Course terminée !</h1>
+      <p class="success-subtitle">Merci d'avoir choisi InnMoto</p>
+    </div>
+
+    <!-- Trip Summary -->
+    <div class="trip-summary-card">
+      <h2 class="summary-title">Résumé du trajet</h2>
+      
+      <div class="trip-route">
+        <div class="route-item pickup">
+          <div class="route-icon pickup-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="route-details">
+            <div class="route-label">Départ</div>
+            <div class="route-address">{{ getPickupLocation() }}</div>
+          </div>
+        </div>
+        
+        <div class="route-line"></div>
+        
+        <div class="route-item destination">
+          <div class="route-icon destination-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="route-details">
+            <div class="route-label">Arrivée</div>
+            <div class="route-address">{{ getDestinationLocation() }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trip-stats">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">{{ getTripDuration() }}</div>
+            <div class="stat-label">Durée</div>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+            </svg>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">{{ getTripDistance() }}</div>
+            <div class="stat-label">Distance</div>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="stat-details">
+            <div class="stat-value">{{ getTotalCost() }}€</div>
+            <div class="stat-label">Coût total</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Driver Information -->
+    <div class="driver-card">
+      <div class="driver-info">
+        <div class="driver-avatar">
+          <img [src]="rideData.driver?.photo || '/assets/default-avatar.jpg'" [alt]="rideData.driver?.name" class="driver-photo">
+        </div>
+        <div class="driver-details">
+          <div class="driver-name">{{ rideData.driver?.name || 'Chauffeur' }}</div>
+          <div class="driver-vehicle">{{ getVehicleInfo() }}</div>
+          <div class="driver-rating">
+            <div class="rating-stars">
+              <svg *ngFor="let star of [1,2,3,4,5]; let i = index" 
+                   [class.filled]="i < getDriverCurrentRating()" 
+                   xmlns="http://www.w3.org/2000/svg" 
+                   width="14" 
+                   height="14" 
+                   viewBox="0 0 24 24" 
+                   fill="none" 
+                   stroke="currentColor" 
+                   stroke-width="2">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+              </svg>
+            </div>
+            <span class="rating-text">{{ rideData.driver?.rating || '4.8' }} ({{ rideData.driver?.totalRides || '234' }} courses)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating Section -->
+    <div class="rating-section">
+      <h2 class="rating-title">Évaluez votre chauffeur</h2>
+      <p class="rating-subtitle">Votre avis nous aide à améliorer nos services</p>
+      
+      <!-- Star Rating -->
+      <div class="star-rating-container">
+        <div class="star-rating">
+          <button 
+            *ngFor="let star of [1,2,3,4,5]; let i = index" 
+            class="star-button"
+            [class.active]="i < selectedRating"
+            [class.hover]="i < hoverRating"
+            (click)="setRating(i + 1)"
+            (mouseenter)="hoverRating = i + 1"
+            (mouseleave)="hoverRating = 0"
+            [attr.aria-label]="'Noter ' + (i + 1) + ' étoile' + (i > 0 ? 's' : '')"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="rating-label" *ngIf="selectedRating > 0">
+          {{ getRatingLabel(selectedRating) }}
+        </div>
+      </div>
+
+      <!-- Comment Section -->
+      <div class="comment-section" *ngIf="selectedRating > 0" [@slideIn]>
+        <label for="comment" class="comment-label">
+          Commentaire {{ selectedRating < 4 ? '(optionnel)' : '(optionnel)' }}
+        </label>
+        <textarea 
+          id="comment"
+          class="comment-input"
+          [(ngModel)]="comment"
+          placeholder="{{ getCommentPlaceholder() }}"
+          rows="4"
+          maxlength="500"
+        ></textarea>
+        <div class="character-count">{{ comment.length }}/500</div>
+      </div>
+
+      <!-- Quick Tags for Positive Ratings -->
+      <div class="quick-tags" *ngIf="selectedRating >= 4" [@slideIn]>
+        <div class="tags-title">Qu'avez-vous particulièrement apprécié ?</div>
+        <div class="tags-container">
+          <button 
+            *ngFor="let tag of positiveTags" 
+            class="tag-button"
+            [class.selected]="selectedTags.includes(tag)"
+            (click)="toggleTag(tag)"
+          >
+            {{ tag }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Issue Tags for Negative Ratings -->
+      <div class="quick-tags" *ngIf="selectedRating < 4" [@slideIn]>
+        <div class="tags-title">Que pouvons-nous améliorer ?</div>
+        <div class="tags-container">
+          <button 
+            *ngFor="let tag of negativeTags" 
+            class="tag-button"
+            [class.selected]="selectedTags.includes(tag)"
+            (click)="toggleTag(tag)"
+          >
+            {{ tag }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tip Section -->
+    <div class="tip-section" *ngIf="selectedRating >= 4" [@slideIn]>
+      <h3 class="tip-title">Ajouter un pourboire</h3>
+      <p class="tip-subtitle">Montrez votre appréciation (optionnel)</p>
+      
+      <div class="tip-options">
+        <button 
+          *ngFor="let amount of tipAmounts" 
+          class="tip-button"
+          [class.selected]="selectedTip === amount"
+          (click)="selectTip(amount)"
+        >
+          {{ amount }}€
+        </button>
+        <button 
+          class="tip-button custom"
+          [class.selected]="showCustomTip"
+          (click)="toggleCustomTip()"
+        >
+          Autre
+        </button>
+      </div>
+      
+      <div class="custom-tip-input" *ngIf="showCustomTip" [@slideIn]>
+        <input 
+          type="number"
+          class="tip-input"
+          [(ngModel)]="customTipAmount"
+          placeholder="Montant en €"
+          min="0"
+          max="50"
+          step="0.50"
+        >
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button 
+        class="skip-button" 
+        (click)="skipRating()"
+        *ngIf="!hasRated"
+      >
+        Passer
+      </button>
+      
+      <button 
+        class="submit-button" 
+        [disabled]="selectedRating === 0 || submitting"
+        (click)="submitRating()"
+        *ngIf="!hasRated"
+      >
+        <svg *ngIf="!submitting" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 12l2 2 4-4"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <svg *ngIf="submitting" class="loading-spinner" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12a9 9 0 11-6.219-8.56"/>
+        </svg>
+        {{ submitting ? 'Envoi...' : 'Envoyer l\'évaluation' }}
+      </button>
+      
+      <button 
+        class="new-ride-button" 
+        (click)="startNewRide()"
+        *ngIf="hasRated"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 17H7A5 5 0 0 1 7 7h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3Z"/>
+          <path d="M14 7h2a5 5 0 1 1 0 10h-2a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z"/>
+        </svg>
+        Nouvelle course
+      </button>
+      
+      <button 
+        class="home-button" 
+        (click)="goToHome()"
+      >
+        Retour à l'accueil
+      </button>
+    </div>
+
+    <!-- Thank You Message -->
+    <div class="thank-you-message" *ngIf="hasRated" [@slideIn]>
+      <div class="thank-you-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/>
+        </svg>
+      </div>
+      <h3>Merci pour votre évaluation !</h3>
+      <p>Votre avis nous aide à offrir un meilleur service.</p>
+    </div>
+  </div>
+</ion-content>
